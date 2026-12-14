@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-sale Renovation Platform · Prototype Demo</title>
+<meta property="og:title" content="Pre-sale Renovation Platform · Prototype Demo">
+<meta property="og:description" content="End-to-end demo: agent upload, remote quoting, three packages, online signing">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{--ground:#F4F1EA;--ink:#1E2530;--muted:#6B6458;--soft:#4A4438;--line:#DDD6C7;--field:#CFC8B8;--panel:#fff;--tint:#F8F6F1;--accent:#2F5D50;--accent-d:#244A40;--accent-t:#EEF4F1;--warn-bg:#FBEFE3;--warn-line:#E3B98C;--warn-ink:#6A3A10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:'Noto Sans SC',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.eyebrow{font-size:13px;color:var(--muted);letter-spacing:.04em}
+h1{margin:4px 0 0;font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700}
+h2{margin:0;font-size:20px}
+.pill{font-size:13px;color:var(--muted);background:#E9E3D6;border-radius:999px;padding:6px 14px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+.step{display:flex;gap:6px;align-items:baseline;border-radius:10px;padding:10px 14px;font-size:14px;min-height:44px;background:#fff;border:1px solid var(--line)}
+.step.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step small{font-size:12px;opacity:.75}
+.role{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.role b{background:var(--ink);color:#fff;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:500}
+.phone{width:100%;max-width:420px;margin:0 auto;background:#fff;border-radius:24px;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.main{flex:999 1 560px;min-width:0;background:#fff;border-radius:16px;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:16px}
+.side{flex:1 1 260px;background:#fff;border-radius:16px;border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--soft)}
+.field{width:100%;border:1px solid var(--field);border-radius:8px;padding:10px 12px;font-size:16px;background:#fff;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.area{border:1px dashed #A9A090;border-radius:10px;padding:10px 8px;background:var(--tint);display:flex;flex-direction:column;gap:4px;min-height:64px;justify-content:center}
+.area b{font-size:13px;font-weight:500}.area span{font-size:12px;color:var(--muted)}
+.thumb{aspect-ratio:1;border-radius:8px;background:#E4DED1;display:flex;align-items:flex-end;padding:6px;font-size:11.5px;color:var(--soft)}
+.btn{border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:500;background:var(--accent);color:#fff;min-height:44px}
+.btn:hover{background:var(--accent-d)}
+.ghost{border:1px solid var(--field);border-radius:10px;padding:10px 16px;font-size:14px;background:#fff;min-height:44px}
+.muted{font-size:13px;color:var(--muted)}
+.gname{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.q{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:var(--tint);cursor:pointer}
+.q input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.q span{display:flex;flex-direction:column;gap:4px}.q .t{font-size:15px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:12px;font-size:14px;color:var(--warn-ink)}
+.warn b{display:block}
+.data{background:#F1EEE6;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.bid{display:grid;grid-template-columns:minmax(0,1fr) 76px 88px;gap:8px;align-items:end}
+.bid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-size:16px;font-weight:700;border-top:1px solid #E4DED1;padding-top:12px}
+.item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEE9DE}
+.item .n{display:flex;flex-direction:column;gap:2px;min-width:200px}
+.tiers{display:flex;gap:6px}
+.tb{border-radius:8px;padding:8px 12px;font-size:13px;min-height:40px;min-width:52px;background:#fff;border:1px solid var(--field);color:var(--soft)}
+.tb.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:12px;background:var(--tint);border-radius:10px}
+.sum .p{font-size:18px;font-weight:700;color:var(--accent)}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;width:100%;border-radius:14px;padding:16px;background:#fff;border:1px solid var(--line)}
+.card.on{background:var(--accent-t);border:2px solid var(--accent)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;width:100%}
+.card .nm{font-size:17px;font-weight:700}.card .pr{font-size:20px;font-weight:700;color:var(--accent)}
+.card .ls{font-size:13px;line-height:1.7}
+.card .bd{font-size:12px;font-weight:700;color:var(--accent)}
+.contract{background:var(--tint);border-radius:10px;padding:14px;font-size:14px;line-height:1.8}
+.tl{display:flex;gap:10px;align-items:center;font-size:14px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:#fff;border:2px solid #A9A090}
+.dot.on{background:var(--accent);border-color:var(--accent)}
+.tl .off{color:var(--muted)}
+input[type=range]{accent-color:var(--accent);width:100%}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+var initial=function(){return{
+  step:0,lang:'en',markup:30,pick:'r',pay:'settle',signed:false,
+  checked:{year:true,occupied:true,strata:false,listing:true,access:true,wall:true,leak:true,crack:true,carpet:true,under:true,greenwaste:true,smoke:true,pest:false,furniture:true,campaign:true},
+  answers:{year:'1978',occupied:'Owner still living there, moving out next month',strata:'Freestanding house, not applicable',listing:'Photos on 15 Nov',access:'Driveway parking OK, room for a 6m³ skip bin',wall:'Internal walls approx. 145 m², ceilings 72 m², ceiling height 2.7 m',leak:'Water stain on master bedroom ceiling, roof leak not fixed yet',crack:'Two hairline cracks in living room, no wallpaper',carpet:'Bedroom carpet approx. 62 m², no stairs',under:'Not sure, need to lift a corner to check',greenwaste:'About 3 m³, one front-yard tree needs pruning, not near power lines',smoke:'2 alarms not working, 6 light fittings, 8 door handles',pest:'None found',furniture:'Most furniture moving out; style living, dining, master and one bedroom',campaign:'About 6 weeks'},
+  bid:{wall:{qty:'145',price:'28'},ceiling:{qty:'72',price:'22'},stain:{qty:'1',price:'450'}},
+  tiers:{asbestos:'e',roof:'e',stain:'e',clean:'e',rubbish:'e',smoke:'e',paint:'r',garden:'r',fixtures:'r',carpet:'p',styling:'p'}
+};};
+var S=initial();
+var app=document.getElementById('app');
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmt(n){return '$'+Math.round(n).toLocaleString('en-AU');}
+function num(v){var n=parseFloat(v);return isNaN(n)?0:n;}
+
+var stepDefs=[
+ ['Create job','Agent · phone','The agent uploads photos and videos room by room. No phone calls needed.'],
+ ['Follow-up questions','Admin · desktop','The question bank comes from what most often causes rework, extra costs and delays on real jobs.'],
+ ['Site answers','Foreman · phone','The foreman checks on site. Answers trigger risk alerts automatically.'],
+ ['Trade quote','Painter · phone','Each trade sees only its own data and never sees other trades\' prices.'],
+ ['Build packages','Admin · desktop','Tag each item and set the markup. Three package prices update live.'],
+ ['Owner picks','Homeowner · WeChat','The homeowner opens the link in WeChat and can switch between English and Chinese.'],
+ ['Sign & pay','Homeowner · WeChat','Contract details are filled in automatically. Choose how to pay, then sign.']
+];
+var areaDefs=[['Exterior',4],['Front yard',3],['Living',6],['Kitchen',5],['Master bed',4],['Bedrooms ×2',6],['Bathrooms ×2',5],['Laundry',2],['Backyard',4]];
+var qDefs=[
+ ['Basics','year','Year the house was built','Homes built before 1990 may contain asbestos. Test before any sanding, drilling or demolition'],
+ ['Basics','occupied','Is the property vacant or occupied?','Occupancy affects scheduling and how styling is done'],
+ ['Basics','strata','Apartment or townhouse? Does the owners corporation need to approve works, a lift booking or set work hours?','Common apartment rules: set work hours and lift bookings in advance'],
+ ['Basics','listing','Expected photo and listing date','Every timeline works back from this date'],
+ ['Basics','access','Can work vehicles park? Is there room for a skip bin?','Affects rubbish removal method and price'],
+ ['Painting','wall','Wall area per room (m²) and ceiling height','Painters quote by area'],
+ ['Painting','leak','Any water stains or mould on walls or ceilings? Has the source of the leak been fixed?','Paint over an unfixed leak and the stain comes back. Buyers may also see it as hiding a defect'],
+ ['Painting','crack','Any cracks, nail holes or wallpaper to remove?','Patching and wallpaper removal add significant labour'],
+ ['Floors & carpet','carpet','Carpet area (m²) and number of stairs','Carpet is quoted by area; stairs are extra'],
+ ['Floors & carpet','under','Are there timber floors under the carpet?','If so, sanding and polishing is often better value than new carpet'],
+ ['Garden','greenwaste','Roughly how much green waste? Any large trees to prune? Near power lines?','Trees near power lines must be handled by licensed workers'],
+ ['Repairs, electrical & plumbing','smoke','Are smoke alarms working? How many light fittings and door handles need replacing?','Electrical work must be done by a licensed electrician'],
+ ['Repairs, electrical & plumbing','pest','Any signs of termites or pests?','If there are signs, book a pest inspection first'],
+ ['Styling','furniture','Does the owner\'s furniture need removing or storing? How many rooms to style?','Determines furniture removal volume and styling scope'],
+ ['Styling','campaign','Expected marketing campaign length in weeks?','Styling is hired for a set period; extensions cost extra']
+];
+var bidDefs=[['wall','Internal walls','Area m²'],['ceiling','Ceilings','Area m²'],['stain','Master bedroom ceiling stain','Qty']];
+var tierInfo={
+ e:{zh:'必做',en:'Essential',dzh:'不修会影响成交或被验房指出的问题',den:'Fixes buyers and inspectors will flag'},
+ r:{zh:'推荐',en:'Recommended',dzh:'必做 + 性价比最高的整体提升',den:'Essential plus the best-value refresh'},
+ p:{zh:'最佳',en:'Premium',dzh:'推荐 + 地毯与软装，冲击最高成交价',den:'Recommended plus carpet and styling'}
+};
+var rank={e:0,r:1,p:2};
+
+function derive(){
+ var yearN=parseInt(S.answers.year,10);
+ var asbestos=S.checked.year&&!isNaN(yearN)&&yearN<1990;
+ var leakOpen=S.checked.leak&&/not fixed|unfixed|not yet|未/i.test(S.answers.leak||'');
+ var line=function(k){return num(S.bid[k].qty)*num(S.bid[k].price);};
+ var paintCost=line('wall')+line('ceiling'),stainCost=line('stain');
+ var items=[
+  {id:'asbestos',zh:'石棉检测',en:'Asbestos testing',cost:350,src:'Triggered by foreman answer',show:asbestos},
+  {id:'roof',zh:'修复屋顶漏水',en:'Fix roof leak',cost:900,src:'Triggered by foreman answer',show:leakOpen},
+  {id:'stain',zh:'主卧天花水渍处理',en:'Ceiling stain repair',cost:stainCost,src:'Painter quote',show:true},
+  {id:'clean',zh:'深度清洁',en:'Deep clean',cost:520,src:'Price list',show:true},
+  {id:'rubbish',zh:'杂物清运',en:'Rubbish removal',cost:480,src:'Price list',show:true},
+  {id:'smoke',zh:'更换失效烟雾报警器',en:'Replace smoke alarms',cost:180,src:'Price list',show:true},
+  {id:'paint',zh:'全屋内墙与天花油漆',en:'Interior repaint',cost:paintCost,src:'Painter quote',show:true},
+  {id:'garden',zh:'前后院园艺整理',en:'Garden tidy-up',cost:1200,src:'Price list',show:true},
+  {id:'fixtures',zh:'更换灯具与门把手',en:'New light fittings & handles',cost:600,src:'Price list',show:true},
+  {id:'carpet',zh:'卧室地毯更换',en:'New bedroom carpet',cost:3410,src:'Price list',show:true},
+  {id:'styling',zh:'软装（6 周）',en:'Styling (6 weeks)',cost:5500,src:'Price list',show:true}
+ ].filter(function(i){return i.show;});
+ var pkgs=['e','r','p'].map(function(t){
+  var its=items.filter(function(it){return rank[S.tiers[it.id]]<=rank[t];});
+  var cost=its.reduce(function(a,it){return a+it.cost;},0);
+  return{tier:t,its:its,cost:cost,price:Math.round(cost*(1+S.markup/100)/50)*50};
+ });
+ return{yearN:yearN,asbestos:asbestos,leakOpen:leakOpen,paintCost:paintCost,stainCost:stainCost,items:items,pkgs:pkgs};
+}
+
+function T(){return S.lang==='zh'?{
+ brand:'[品牌名]',sw:'EN',title:'王先生，您的房子翻新方案',sub:'12 Example Street, Glen Waverley · 三个方案任选其一',cta:'选这个方案，去签约',valid:'报价 14 天内有效',
+ signTitle:'确认合同信息',cParty:'甲方：',client:'王先生',cAddr:'物业：',cPkg:'方案：',cPrice:'总价：',cDates:'工期：',dates:'11 月 1 日至 11 月 12 日',
+ payTitle:'选择付款方式',signBtn:'电子签署合同',signNote:'合同中英对照，以英文版为法律文本。签署后双方收到 PDF。',
+ doneTitle:'合同已签署',doneBody:'我们会在开工前一天微信通知您，施工前后照片会同步给您和中介。',sel:'已选择',pkgSuffix:'套餐',sep:'、'
+}:{
+ brand:'[Brand]',sw:'中文',title:'Your pre-sale refresh options',sub:'12 Example Street, Glen Waverley · choose one of three',cta:'Choose this and sign',valid:'Quote valid for 14 days',
+ signTitle:'Confirm contract details',cParty:'Client: ',client:'Mr Wang',cAddr:'Property: ',cPkg:'Package: ',cPrice:'Total: ',cDates:'Works: ',dates:'1 Nov to 12 Nov',
+ payTitle:'How would you like to pay?',signBtn:'Sign contract',signNote:'Bilingual contract; the English version is legally binding. Both parties receive a PDF.',
+ doneTitle:'Contract signed',doneBody:'We will message you the day before works start. Before and after photos go to you and your agent.',sel:'Selected',pkgSuffix:' package',sep:', '
+};}
+
+function warnHtml(d){
+ var h='';
+ if(d.asbestos)h+='<div class="warn"><b>Asbestos risk</b>Built in '+esc(d.yearN)+'. Arrange asbestos testing before any sanding, drilling or demolition, and start work only once results are back.</div>';
+ if(d.leakOpen)h+='<div class="warn"><b>Leak not fixed</b>Stain repair and ceiling painting can\'t start until the roof leak is fixed. "Fix roof leak" has been added as an Essential item.</div>';
+ return h;
+}
+
+function render(){
+ var d=derive(),t=T(),zh=S.lang==='zh',h='';
+ h+='<header><div><div class="eyebrow">[Brand] · Pre-sale renovation and styling</div><h1>Pre-sale Renovation Platform · Prototype</h1></div><div class="pill">Sample data · all prices are for demo only</div></header>';
+ h+='<nav aria-label="Workflow steps">'+stepDefs.map(function(s,i){return '<button type="button" class="step'+(i===S.step?' on':'')+'" data-go="'+i+'"><b>'+(i+1)+'</b><span>'+s[0]+'</span><small>'+s[1]+'</small></button>';}).join('')+'</nav>';
+ h+='<div class="role"><b>'+stepDefs[S.step][1]+'</b><span>'+stepDefs[S.step][2]+'</span></div>';
+
+ if(S.step===0){
+  h+='<div class="phone"><h2>New job</h2>'+
+  '<label class="f">Property address<input class="field" value="12 Example Street, Glen Waverley VIC 3150"></label>'+
+  '<div class="grid2"><label class="f">Homeowner<input class="field" value="Mr Wang"></label><label class="f">WeChat<input class="field" value="wang_gw"></label></div>'+
+  '<label class="f">Expected listing date<input class="field" value="2026-11-15"></label>'+
+  '<div style="font-size:14px;font-weight:500">Upload photos and videos by area</div><div class="grid3">'+
+  areaDefs.map(function(a){return '<div class="area"><b>'+a[0]+'</b><span>'+a[1]+' photos · 1 video</span></div>';}).join('')+
+  '</div><button type="button" class="btn" data-next>Submit for assessment</button></div>';
+ }
+ if(S.step===1){
+  var groups=[];qDefs.forEach(function(q){if(groups.indexOf(q[0])<0)groups.push(q[0]);});
+  var cnt=qDefs.filter(function(q){return S.checked[q[1]];}).length;
+  h+='<div class="row"><div class="main"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline"><h2>Pick follow-up questions from the bank</h2><span class="muted">'+cnt+' selected · sent to the foreman for the site visit</span></div>';
+  groups.forEach(function(g){
+   h+='<div style="display:flex;flex-direction:column;gap:8px"><div class="gname">'+g+'</div>';
+   qDefs.filter(function(q){return q[0]===g;}).forEach(function(q){
+    h+='<label class="q"><input type="checkbox" data-check="'+q[1]+'"'+(S.checked[q[1]]?' checked':'')+'><span><span class="t">'+q[2]+'</span><span class="muted">'+q[3]+'</span></span></label>';
+   });
+   h+='</div>';
+  });
+  h+='<button type="button" class="btn" data-next style="align-self:flex-start">Send to foreman</button></div>';
+  h+='<aside class="side"><div style="font-size:15px;font-weight:700">Agent uploads</div><div style="font-size:14px;color:var(--soft)">12 Example Street, Glen Waverley</div><div class="grid3">'+
+   areaDefs.map(function(a){return '<div class="thumb">'+a[0]+'</div>';}).join('')+
+   '</div><div class="muted">Photos only give a first read. Measurements, hidden issues and site conditions need checking on site.</div></aside></div>';
+ }
+ if(S.step===2){
+  h+='<div class="phone"><h2>Answer follow-up questions on site</h2><div class="muted">Sample answers are filled in. Try changing one, then tap elsewhere: the alerts update.</div>';
+  qDefs.filter(function(q){return S.checked[q[1]];}).forEach(function(q){
+   h+='<label class="f" style="font-size:14px;color:var(--ink)"><span style="font-weight:500">'+q[2]+'</span><input class="field" data-ans="'+q[1]+'" value="'+esc(S.answers[q[1]]||'')+'"></label>';
+  });
+  h+='<div id="warns" style="display:flex;flex-direction:column;gap:10px">'+warnHtml(d)+'</div><button type="button" class="btn" data-next>Submit answers</button></div>';
+ }
+ if(S.step===3){
+  var a=S.answers;
+  h+='<div class="phone"><h2>Painting quote</h2><div class="muted">You only see painting-related photos and data. Other trades\' prices and homeowner details are hidden.</div>'+
+  '<div class="data"><b>Data from the foreman</b><div>Area and height: '+esc(S.checked.wall?a.wall:'Not asked')+'</div><div>Stains and leaks: '+esc(S.checked.leak?a.leak:'Not asked')+'</div><div>Cracks and wallpaper: '+esc(S.checked.crack?a.crack:'Not asked')+'</div></div>';
+  if(d.asbestos)h+='<div class="warn">Older home: wait for asbestos test results before sanding walls.</div>';
+  if(d.leakOpen)h+='<div class="warn">Master bedroom ceiling stain: treat only after the roof leak is fixed.</div>';
+  bidDefs.forEach(function(b){var r=S.bid[b[0]];
+   h+='<div class="bid"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">'+b[1]+'</span><span class="muted" style="font-size:12px" data-sub="'+b[0]+'">Subtotal '+fmt(num(r.qty)*num(r.price))+'</span></div>'+
+   '<label>'+b[2]+'<input class="field" inputmode="decimal" data-bid="'+b[0]+'" data-k="qty" value="'+esc(r.qty)+'"></label>'+
+   '<label>Rate $<input class="field" inputmode="decimal" data-bid="'+b[0]+'" data-k="price" value="'+esc(r.price)+'"></label></div>';
+  });
+  h+='<div class="total"><span>Painting total (cost)</span><span id="bidTotal">'+fmt(d.paintCost+d.stainCost)+'</span></div><button type="button" class="btn" data-next>Submit quote</button></div>';
+ }
+ if(S.step===4){
+  h+='<div class="row"><div class="main"><h2>Tag each item</h2><div class="muted">Packages stack: Recommended includes Essential, Premium includes Recommended. Only you can see costs.</div>';
+  d.items.forEach(function(it){
+   h+='<div class="item"><div class="n"><span style="font-size:15px">'+it.en+'</span><span class="muted" style="font-size:12px">'+it.src+' · cost '+fmt(it.cost)+'</span></div><div class="tiers" role="group" aria-label="Package">'+
+    [['e','Essential'],['r','Recommended'],['p','Premium']].map(function(td){return '<button type="button" class="tb'+(S.tiers[it.id]===td[0]?' on':'')+'" data-tier="'+it.id+'" data-v="'+td[0]+'">'+td[1]+'</button>';}).join('')+'</div></div>';
+  });
+  h+='</div><aside class="side"><label class="f" style="font-size:14px;font-weight:500;color:var(--ink)"><span>Markup <span id="mk">'+S.markup+'</span>%</span><input type="range" min="10" max="60" step="5" value="'+S.markup+'" data-markup></label>';
+  d.pkgs.forEach(function(p){h+='<div class="sum"><span style="display:flex;flex-direction:column;gap:2px"><b>'+tierInfo[p.tier].en+'</b><span class="muted" style="font-size:12px">'+p.its.length+' items · cost '+fmt(p.cost)+'</span></span><span class="p">'+fmt(p.price)+'</span></div>';});
+  h+='<button type="button" class="btn" data-next>Create quote link</button><div class="muted" style="font-size:12px;word-break:break-all">Example link: https://[your-domain]/q/8KX3P2</div></aside></div>';
+ }
+ if(S.step===5){
+  h+='<div class="phone"><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">'+t.brand+'</span><button type="button" class="ghost" data-lang aria-label="Switch language">'+t.sw+'</button></div>'+
+  '<h2 style="font-family:\'Noto Serif SC\',serif;font-size:22px">'+t.title+'</h2><div style="font-size:14px;color:var(--soft)">'+t.sub+'</div>';
+  d.pkgs.forEach(function(p){var on=S.pick===p.tier,ti=tierInfo[p.tier];
+   h+='<button type="button" class="card'+(on?' on':'')+'" data-pick="'+p.tier+'"><span class="top"><span class="nm">'+(zh?ti.zh:ti.en)+'</span><span class="pr">'+fmt(p.price)+'</span></span><span class="muted">'+(zh?ti.dzh:ti.den)+'</span><span class="ls">'+p.its.map(function(it){return zh?it.zh:it.en;}).join(t.sep)+'</span>'+(on?'<span class="bd">'+t.sel+'</span>':'')+'</button>';
+  });
+  h+='<button type="button" class="btn" data-next>'+t.cta+'</button><div class="muted" style="font-size:12px">'+t.valid+'</div></div>';
+ }
+ if(S.step===6){
+  var pk=d.pkgs.filter(function(p){return p.tier===S.pick;})[0]||d.pkgs[1];
+  h+='<div class="phone">';
+  if(!S.signed){
+   var dep=fmt(pk.price*0.3);
+   var pays=[
+    ['now',zh?'现付':'Pay now',zh?'签约付 30% 定金 '+dep+'，完工付尾款。银行转账 / PayID 免手续费':'30% deposit '+dep+' on signing, balance on completion. Bank transfer / PayID, no fees'],
+    ['fin',zh?'金融合作方':'Finance partner',zh?'在线申请，批准后由对方付全款，您卖房后再还':'Apply online; the partner pays us in full, you repay after the sale'],
+    ['settle',zh?'交割时付':'Pay at settlement',zh?'签一份授权书给您的律师，交割时直接从售房款里支付':'Sign an authority for your conveyancer to pay from the sale proceeds at settlement']
+   ];
+   h+='<div style="display:flex;justify-content:space-between;align-items:center"><h2>'+t.signTitle+'</h2><button type="button" class="ghost" data-lang aria-label="Switch language">'+t.sw+'</button></div>'+
+   '<div class="contract"><div>'+t.cParty+'<strong>'+t.client+'</strong></div><div>'+t.cAddr+'<strong>12 Example Street, Glen Waverley</strong></div><div>'+t.cPkg+'<strong>'+(zh?tierInfo[pk.tier].zh:tierInfo[pk.tier].en)+t.pkgSuffix+'</strong></div><div>'+t.cPrice+'<strong>'+fmt(pk.price)+'</strong></div><div>'+t.cDates+'<strong>'+t.dates+'</strong></div></div>'+
+   '<div style="font-size:14px;font-weight:500">'+t.payTitle+'</div>'+
+   pays.map(function(p){return '<button type="button" class="card'+(S.pay===p[0]?' on':'')+'" data-pay="'+p[0]+'"><span style="font-size:15px;font-weight:700">'+p[1]+'</span><span style="font-size:13px;color:var(--soft)">'+p[2]+'</span></button>';}).join('')+
+   '<button type="button" class="btn" data-sign>'+t.signBtn+'</button><div class="muted" style="font-size:12px">'+t.signNote+'</div>';
+  }else{
+   var payName={now:'Pay now: awaiting deposit',fin:'Finance partner: awaiting approval',settle:'Pay at settlement: due on settlement day'}[S.pay];
+   var tl=[['Signed',1],[payName,1],['Works scheduled',0],['Works in progress',0],['Completed · before/after photos uploaded',0],['Paid in full',0]];
+   h+='<h2 style="color:var(--accent)">'+t.doneTitle+'</h2><div style="font-size:14px;color:var(--soft)">'+t.doneBody+'</div><div style="font-size:14px;font-weight:700">Back-office status (admin view)</div>'+
+   tl.map(function(x){return '<div class="tl"><span class="dot'+(x[1]?' on':'')+'"></span><span class="'+(x[1]?'':'off')+'">'+x[0]+'</span></div>';}).join('')+
+   '<button type="button" class="ghost" data-restart>Start again</button>';
+  }
+  h+='</div>';
+ }
+ app.innerHTML=h;
+}
+
+function go(i){S.step=i;render();window.scrollTo(0,0);}
+app.addEventListener('click',function(e){
+ var el=e.target.closest('button');if(!el)return;
+ if(el.hasAttribute('data-go'))return go(parseInt(el.getAttribute('data-go'),10));
+ if(el.hasAttribute('data-next'))return go(Math.min(S.step+1,6));
+ if(el.hasAttribute('data-tier')){S.tiers[el.getAttribute('data-tier')]=el.getAttribute('data-v');return render();}
+ if(el.hasAttribute('data-pick')){S.pick=el.getAttribute('data-pick');return render();}
+ if(el.hasAttribute('data-pay')){S.pay=el.getAttribute('data-pay');return render();}
+ if(el.hasAttribute('data-lang')){S.lang=S.lang==='zh'?'en':'zh';return render();}
+ if(el.hasAttribute('data-sign')){S.signed=true;render();return window.scrollTo(0,0);}
+ if(el.hasAttribute('data-restart')){S=initial();render();return window.scrollTo(0,0);}
+});
+app.addEventListener('change',function(e){
+ var el=e.target;
+ if(el.hasAttribute('data-check')){S.checked[el.getAttribute('data-check')]=el.checked;return render();}
+ if(el.hasAttribute('data-markup')){S.markup=parseInt(el.value,10)||30;return render();}
+});
+app.addEventListener('input',function(e){
+ var el=e.target;
+ if(el.hasAttribute('data-ans')){S.answers[el.getAttribute('data-ans')]=el.value;var w=document.getElementById('warns');if(w)w.innerHTML=warnHtml(derive());return;}
+ if(el.hasAttribute('data-bid')){var k=el.getAttribute('data-bid');S.bid[k][el.getAttribute('data-k')]=el.value;var d=derive();
+  var sub=app.querySelector('[data-sub="'+k+'"]');if(sub)sub.textContent='Subtotal '+fmt(num(S.bid[k].qty)*num(S.bid[k].price));
+  var bt=document.getElementById('bidTotal');if(bt)bt.textContent=fmt(d.paintCost+d.stainCost);return;}
+ if(el.hasAttribute('data-markup')){var m=document.getElementById('mk');if(m)m.textContent=el.value;}
+});
+render();
+})();
+</script>
+</body>
+</html>
